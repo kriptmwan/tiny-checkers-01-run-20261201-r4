@@ -1,6 +1,6 @@
 import json,os,random,urllib.request as u
 U=os.environ["MAKEFUN_ENV_URL"]
-BUD=20000;M=10000
+BUD=10000;M=10000
 NN=[0];HH=[0];TT,K={},{};GN=[0];RL=[]
 A=StopIteration
 T=[[[]for _ in range(32)]for _ in range(4)];S1,S0,J1,J0=T
