@@ -96,7 +96,7 @@ def sr(B,s,d,a,b,pl):
    K[pl]=m;K[m]=K.get(m,0)+d*d
    break
  if d<=0:return be
- if len(TT)>2**18:TT={k:v for k,v in TT.items() if v[4]<GN[0]}
+ if len(TT)>2**18:TT={k:v for k,v in TT.items() if v[4]==GN[0]}
  v=aj(be,-pl)
  if not e or e[4]<GN[0] or e[0]<=d:TT[k]=(d,(be>=b)+2*(be<=a0),v,bm,GN[0])
  return be
@@ -119,7 +119,7 @@ def ch(B,s,lg):
  while NN[0]<BUD:
   d+=1
   try:
-   w=50 if d>=3 else M+1
+   w=50*(d>2)or M+1
    nb,ns=rt(B,s,ms,d,sc-w,sc+w)
    if abs(ns-sc)>=w:nb,ns=rt(B,s,ms,d,-M-1,M+1)
    best=nb;sc=ns
