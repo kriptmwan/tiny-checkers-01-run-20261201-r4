@@ -1,6 +1,6 @@
 import json,os,random,urllib.request as u
 U=os.environ["MAKEFUN_ENV_URL"]
-BUD=10000;M=10000
+BUD=12000;M=10000
 NN=[0];HH=[0];TT,K={},{};GN=[0];RL=[]
 A=StopIteration
 T=[[[]for _ in range(32)]for _ in range(4)];S1,S0,J1,J0=T
@@ -24,7 +24,7 @@ def ev(B,s):
   if p:
    r=i//4
    if abs(p)==1:
-    w=r if p>0 else 7-r;v=100+w*3
+    w=r if p>0 else 7-r;v=100+w*3+4*(w==0)+8*(w==6)
    else:v=181-abs((i%4)*2+r%2-3)-abs(r-3)
    t+=v*(p>0 or -1)
  return s*t
@@ -48,7 +48,7 @@ def gn(B,s):
  if c:return c
  return[(i,l)for i,p in enumerate(B)if p*s>0 for l in(S1[i]+S0[i] if abs(p)==2 else S1[i] if s>0 else S0[i])if not B[l]]
 def od(mv,tm,pl):
- mv.sort(key=lambda m:-(K.get(m,0)+(500 if K.get(pl)==m else 0)+(10**9 if tm and m==tm else 0)+(1000*(len(m)+(abs(m[0]-m[1])>6)))))
+ mv.sort(key=lambda m:-(K.get(m,0)+(500 if K.get(pl)==m else 0)+(10**9 if tm and m==tm else 0)+1000*len(m)))
  return mv
 def ap(B,m,o=None):
  if o:
